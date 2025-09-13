@@ -41,6 +41,39 @@ const Navigation = () => {
             Get Started
           </Link>
         </div>
+
+        {/* Mobile Menu Button */}
+        <button 
+          className="mobile-menu-btn"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle mobile menu"
+        >
+          ☰
+        </button>
+
+        {/* Mobile Navigation */}
+        <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
+          <div className="mobile-nav-links">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="mobile-nav-link"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link 
+              href="/contact" 
+              className="btn-primary"
+              onClick={() => setIsMenuOpen(false)}
+              style={{textAlign: 'center', marginTop: '0.5rem'}}
+            >
+              Get Started
+            </Link>
+          </div>
+        </div>
       </div>
     </nav>
   )

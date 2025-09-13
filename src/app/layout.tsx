@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import React from 'react'
 import { Inter, Poppins } from 'next/font/google'
+import StructuredData from '../components/StructuredData'
 import '../styles/globals.css'
 
 const inter = Inter({
@@ -17,6 +18,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://hireautomationexperts.com'),
   title: {
     default: 'Hire Automation Experts - AI Hosting & Automation Services',
     template: '%s | Hire Automation Experts'
@@ -89,6 +91,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className="antialiased">
+        <StructuredData />
         {children}
       </body>
     </html>
